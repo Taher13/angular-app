@@ -333,7 +333,10 @@ function spotCheck(opts, cb) {
 
         var related = function(coll) {
           return src[coll].filter(function(d) { return refId(d.projectId) === pid; }).concat(
-            tgt[coll].filter(function(d) { return refId(d.projectId) === pid && !srcIdx[coll][idOf(d)]; }));
+            tgt[coll].filter(function(d) {
+              var srcDoc = srcIdx[coll][idOf(d)];
+              return refId(d.projectId) === pid && (!srcDoc || refId(srcDoc.projectId) !== pid);   // new or moved in
+            }));
         };
         related('productbacklog').forEach(function(item) {
           var id = idOf(item);

@@ -60,6 +60,18 @@ module.exports = {
     });
   },
 
+  'record moved into a sampled project from an unsampled one is a field diff': function(test) {
+    var seed = migrated();
+    seed.ascrum.productbacklog[3].projectId = '5254000000000000000000a1';
+    withEmulators(seed, function(source, target, stop) {
+      spotCheck({ source: source, target: target, projects: ['5254000000000000000000a1'] }, function(err, report) {
+        test.ok(!report.ok);
+        test.ok(paths(report).indexOf('productbacklog/5254000000000000000000b4 projectId') !== -1, JSON.stringify(paths(report)));
+        test.done(stop());
+      });
+    });
+  },
+
   'unhashed passwords are flagged, not diffs': function(test) {
     withEmulators(loadSeed(), function(source, target, stop) {
       spotCheck({ source: source, target: target }, function(err, report) {
