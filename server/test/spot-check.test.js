@@ -5,6 +5,11 @@ const assert = require('node:assert/strict');
 const { runSpotCheck } = require('../scripts/spot-check');
 
 const VALID_BCRYPT = '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy';
+const OTHER_USER_BCRYPT = '$2b$10$7EqJtq98hPqEX7fNZaFWoOhi5E2z6cQ4V6n7qM0m4a8q8q8q8q8q8';
+
+function stubVerifyBcrypt(plaintext, hash) {
+  return Promise.resolve(plaintext === 'changeme' && hash === VALID_BCRYPT);
+}
 
 function fakeObjectId(hex) {
   return {
@@ -97,7 +102,7 @@ test('runSpotCheck passes on 25 projects (sampling 20) across Extended JSON gate
   const report = await runSpotCheck(
     memorySource('gateway', gw),
     memorySource('atlas', atlas),
-    { sampleSize: 20, expectBcrypt: true }
+    { sampleSize: 20, expectBcrypt: true, verifyBcrypt: stubVerifyBcrypt }
   );
 
   assert.strictEqual(report.passed, true, JSON.stringify(report, null, 2));
@@ -155,9 +160,27 @@ test('runSpotCheck flags unhashed password when expectBcrypt is enabled', async 
   const report = await runSpotCheck(
     memorySource('gateway', gw),
     memorySource('atlas', atlas),
-    { sampleSize: 20, expectBcrypt: true }
+    { sampleSize: 20, expectBcrypt: true, verifyBcrypt: stubVerifyBcrypt }
   );
 
   assert.strictEqual(report.passed, false);
   assert.strictEqual(report.bcryptErrors.length, 1);
+});
+
+test('runSpotCheck rejects valid-format bcrypt hash that does not match the gateway password', async () => {
+  const gw = makeDataset(2);
+  const atlas = makeDataset(2, { asNativeBson: true, bcryptPasswords: true });
+  atlas.users[0].password = OTHER_USER_BCRYPT;
+
+  const report = await runSpotCheck(
+    memorySource('gateway', gw),
+    memorySource('atlas', atlas),
+    { sampleSize: 20, expectBcrypt: true, verifyBcrypt: stubVerifyBcrypt }
+  );
+
+  assert.strictEqual(report.passed, false);
+  assert.strictEqual(report.bcryptErrors.length, 1);
+  assert.ok(
+    report.bcryptErrors[0].reason.includes('does not match gateway plaintext password')
+  );
 });

@@ -25,6 +25,25 @@ const { URL } = require('url');
 const COLLECTIONS = ['users', 'projects', 'productbacklog', 'sprints', 'tasks'];
 const BCRYPT_REGEX = /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/;
 
+function loadBcryptVerifier() {
+  for (const modName of ['bcrypt', 'bcryptjs']) {
+    try {
+      const mod = require(modName);
+      if (typeof mod.compare === 'function') {
+        return (plaintext, hash) => Promise.resolve(mod.compare(plaintext, hash));
+      }
+      if (typeof mod.compareSync === 'function') {
+        return (plaintext, hash) => Promise.resolve(mod.compareSync(plaintext, hash));
+      }
+    } catch (_) {
+      // Try next candidate
+    }
+  }
+  throw new Error(
+    'The "bcrypt" or "bcryptjs" npm package is required with --expect-bcrypt to verify Atlas password hashes against gateway plaintext passwords.'
+  );
+}
+
 /**
  * Normalize MongoDB native ObjectId / Date / Extended JSON into a canonical
  * plain JSON representation so gateway docs and Atlas docs compare identically.
@@ -289,8 +308,10 @@ async function runSpotCheck(gatewaySource, atlasSource, options) {
     }
   }
 
-  // Optional bcrypt validation on Atlas users
+  // Optional bcrypt validation on Atlas users: verify format AND match against gateway password
   if (expectBcrypt) {
+    const verifyBcrypt = opts.verifyBcrypt || loadBcryptVerifier();
+    const gwUsersById = indexById(gwData.users);
     for (const user of atlasData.users) {
       const uid = getDocId(user);
       if (typeof user.password !== 'string' || !BCRYPT_REGEX.test(user.password)) {
@@ -298,6 +319,26 @@ async function runSpotCheck(gatewaySource, atlasSource, options) {
           userId: uid,
           email: user.email,
           reason: 'Atlas user.password is not a valid bcrypt hash'
+        });
+        continue;
+      }
+      const gwUser = gwUsersById.get(uid);
+      if (!gwUser || typeof gwUser.password !== 'string') {
+        report.bcryptErrors.push({
+          userId: uid,
+          email: user.email,
+          reason: 'Cannot verify bcrypt hash: missing matching gateway user password'
+        });
+        continue;
+      }
+      const matches = BCRYPT_REGEX.test(gwUser.password)
+        ? gwUser.password === user.password
+        : await verifyBcrypt(gwUser.password, user.password);
+      if (!matches) {
+        report.bcryptErrors.push({
+          userId: uid,
+          email: user.email,
+          reason: 'Atlas bcrypt hash does not match gateway plaintext password'
         });
       }
     }
