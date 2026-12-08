@@ -47,6 +47,19 @@ module.exports = {
     });
   },
 
+  'non-string password holding a bcrypt hash is a diff, not a transform': function(test) {
+    var seed = migrated();
+    seed.ascrum.users[0].password = [FAKE_HASH];
+    withEmulators(seed, function(source, target, stop) {
+      spotCheck({ source: source, target: target }, function(err, report) {
+        test.ok(!report.ok);
+        test.equal(report.passwords.bcryptTransformed, 3);
+        test.deepEqual(paths(report), ['users/' + seed.ascrum.users[0]._id.$oid + ' password']);
+        test.done(stop());
+      });
+    });
+  },
+
   'unhashed passwords are flagged, not diffs': function(test) {
     withEmulators(loadSeed(), function(source, target, stop) {
       spotCheck({ source: source, target: target }, function(err, report) {

@@ -300,7 +300,7 @@ function spotCheck(opts, cb) {
         var id = idOf(a);
         var b = tgtIdx.users[id];
         if (!b) { return; }
-        if (b.password !== undefined && BCRYPT_RE.test(String(b.password)) && a.password !== b.password) {
+        if (typeof b.password === 'string' && BCRYPT_RE.test(b.password) && a.password !== b.password) {
           report.passwords.bcryptTransformed++;
           if (!opts.verifyBcrypt) { return; }
           var ok = verifyBcrypt(a.password, b.password);
