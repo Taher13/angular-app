@@ -72,6 +72,24 @@ module.exports = {
     });
   },
 
+  'task and sprint moved between sampled projects are field diffs, not crashes or pre-existing links': function(test) {
+    var seed = migrated();
+    seed.ascrum.tasks[0].projectId = '5254000000000000000000a2';        // d1 leaves a1, its sprint c1 stays
+    seed.ascrum.sprints[1].projectId = '5254000000000000000000a1';      // c2 joins a1 ...
+    seed.ascrum.sprints[1].sprintBacklog = 'b4';                        // ... with a malformed backlog
+    withEmulators(seed, function(source, target, stop) {
+      spotCheck({ source: source, target: target, projects: ['5254000000000000000000a1', '5254000000000000000000a2'] }, function(err, report) {
+        test.ifError(err);
+        test.ok(!report.ok);
+        var p = paths(report);
+        test.ok(p.indexOf('tasks/5254000000000000000000d1 projectId') !== -1, JSON.stringify(p));
+        test.ok(p.indexOf('sprints/5254000000000000000000c2 projectId') !== -1, JSON.stringify(p));
+        test.deepEqual(report.links.preExistingDangling, []);
+        test.done(stop());
+      });
+    });
+  },
+
   'unhashed passwords are flagged, not diffs': function(test) {
     withEmulators(loadSeed(), function(source, target, stop) {
       spotCheck({ source: source, target: target }, function(err, report) {

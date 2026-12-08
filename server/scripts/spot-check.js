@@ -333,10 +333,7 @@ function spotCheck(opts, cb) {
 
         var related = function(coll) {
           return src[coll].filter(function(d) { return refId(d.projectId) === pid; }).concat(
-            tgt[coll].filter(function(d) {
-              var srcDoc = srcIdx[coll][idOf(d)];
-              return refId(d.projectId) === pid && (!srcDoc || refId(srcDoc.projectId) !== pid);   // new or moved in
-            }));
+            tgt[coll].filter(function(d) { return refId(d.projectId) === pid && !srcIdx[coll][idOf(d)]; }));
         };
         related('productbacklog').forEach(function(item) {
           var id = idOf(item);
@@ -368,6 +365,15 @@ function spotCheck(opts, cb) {
           checkLink('tasks', id, 'sprintId', 'sprints', pid);       // task -> sprint -> project
           checkLink('tasks', id, 'productBacklogItemId', 'productbacklog', pid);
           checkLink('tasks', id, 'assignedUserId', 'users');
+        });
+        // Records that migration moved here from another project: the field diff (projectId) is the finding.
+        ['productbacklog', 'sprints', 'tasks'].forEach(function(coll) {
+          tgt[coll].forEach(function(d) {
+            var srcDoc = srcIdx[coll][idOf(d)];
+            if (refId(d.projectId) === pid && srcDoc && refId(srcDoc.projectId) !== pid) {
+              compareDoc(coll, idOf(d), 'moved into project ' + pid);
+            }
+          });
         });
         report.sampledProjects.push({ id: pid, name: project.name, diffs: report.diffs.length - before });
       });
