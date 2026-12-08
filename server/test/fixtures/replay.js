@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const { httpRequest, tryParseJson } = require('./capture');
+const { httpRequest, tryParseJson, redactPasswords } = require('./capture');
 
 const OID_REGEX = /^[0-9a-fA-F]{24}$/;
 
@@ -146,16 +146,22 @@ function assertFixtureMatch(fixture, actualRes, options) {
   // 4. $oid Extended JSON shape parity
   assertOidShapeParity(actualParsed.parsed, fixture.response.body, `${label} body`);
 
+  // Redact user passwords on candidate responses when comparing against redacted fixtures
+  const comparableActual =
+    fixture.collection === 'users'
+      ? redactPasswords(actualParsed.parsed)
+      : actualParsed.parsed;
+
   // 5. Body parity
   if (mode === 'shape' || fixture.kind === 'write-create' || fixture.kind === 'write-update' || fixture.kind === 'write-delete') {
     assert.deepStrictEqual(
-      normalizeDynamicOids(actualParsed.parsed),
+      normalizeDynamicOids(comparableActual),
       normalizeDynamicOids(fixture.response.body),
       `${label}: normalized body mismatch`
     );
   } else {
     assert.deepStrictEqual(
-      actualParsed.parsed,
+      comparableActual,
       fixture.response.body,
       `${label}: body mismatch`
     );

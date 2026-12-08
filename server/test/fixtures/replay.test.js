@@ -226,6 +226,19 @@ test('captureFixtures records all 5 collections and write cycles, and replayFixt
     const methodsSeen = new Set(bundle.fixtures.map((f) => f.request.method));
     assert.deepStrictEqual([...methodsSeen].sort(), ['DELETE', 'GET', 'POST', 'PUT']);
 
+    // Captured user responses must redact plaintext passwords
+    const userReadFixtures = bundle.fixtures.filter(
+      (f) => f.collection === 'users' && f.kind === 'read' && !f.response.isNotFoundSentinel
+    );
+    assert.ok(userReadFixtures.length > 0);
+    for (const f of userReadFixtures) {
+      assert.strictEqual(
+        f.response.rawBody.includes('changeme'),
+        false,
+        `Plaintext password leaked in fixture ${f.name}`
+      );
+    }
+
     const summary = await replayFixtures(bundle, {
       candidateUrl: candidate.baseUrl,
       apiKey: 'cand-key',

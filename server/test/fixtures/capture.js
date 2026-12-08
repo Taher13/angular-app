@@ -26,6 +26,37 @@ const {
 } = require('./matrix');
 
 const PROTECT_JSON_PREFIX = ")]}',\n";
+const REDACTED_PASSWORD = '[REDACTED]';
+
+function redactPasswords(val) {
+  if (Array.isArray(val)) {
+    return val.map(redactPasswords);
+  }
+  if (val && typeof val === 'object') {
+    const out = {};
+    for (const key of Object.keys(val)) {
+      if (key === 'password' && typeof val[key] === 'string') {
+        out[key] = REDACTED_PASSWORD;
+      } else {
+        out[key] = redactPasswords(val[key]);
+      }
+    }
+    return out;
+  }
+  return val;
+}
+
+function sanitizeResponse(collection, rawBody, parsedObj) {
+  if (collection !== 'users' || parsedObj.isNotFoundSentinel || !parsedObj.parsed) {
+    return { rawBody, body: parsedObj.parsed };
+  }
+  const redactedBody = redactPasswords(parsedObj.parsed);
+  const prefix = parsedObj.hadPrefix ? PROTECT_JSON_PREFIX : '';
+  return {
+    rawBody: prefix + JSON.stringify(redactedBody),
+    body: redactedBody
+  };
+}
 
 function stripProtectJson(raw) {
   if (typeof raw === 'string' && raw.startsWith(PROTECT_JSON_PREFIX)) {
@@ -144,7 +175,8 @@ async function captureFixtures(options) {
         null,
         extraHeaders
       );
-      const { parsed, isNotFoundSentinel, hadPrefix } = tryParseJson(res.rawBody);
+      const parsedObj = tryParseJson(res.rawBody);
+      const sanitized = sanitizeResponse(collection, res.rawBody, parsedObj);
       fixtures.push({
         name: c.name,
         collection,
@@ -158,10 +190,10 @@ async function captureFixtures(options) {
         response: {
           status: res.status,
           contentType: res.headers['content-type'] || null,
-          hadProtectJsonPrefix: hadPrefix,
-          isNotFoundSentinel,
-          rawBody: res.rawBody,
-          body: parsed
+          hadProtectJsonPrefix: parsedObj.hadPrefix,
+          isNotFoundSentinel: parsedObj.isNotFoundSentinel,
+          rawBody: sanitized.rawBody,
+          body: sanitized.body
         }
       });
     }
@@ -181,6 +213,7 @@ async function captureFixtures(options) {
         extraHeaders
       );
       const postParsed = tryParseJson(postRes.rawBody);
+      const postSanitized = sanitizeResponse(collection, postRes.rawBody, postParsed);
       fixtures.push({
         name: `${collection}: POST create`,
         collection,
@@ -196,8 +229,8 @@ async function captureFixtures(options) {
           contentType: postRes.headers['content-type'] || null,
           hadProtectJsonPrefix: postParsed.hadPrefix,
           isNotFoundSentinel: postParsed.isNotFoundSentinel,
-          rawBody: postRes.rawBody,
-          body: postParsed.parsed
+          rawBody: postSanitized.rawBody,
+          body: postSanitized.body
         }
       });
 
@@ -213,6 +246,7 @@ async function captureFixtures(options) {
           extraHeaders
         );
         const putParsed = tryParseJson(putRes.rawBody);
+        const putSanitized = sanitizeResponse(collection, putRes.rawBody, putParsed);
         fixtures.push({
           name: `${collection}: PUT update`,
           collection,
@@ -228,8 +262,8 @@ async function captureFixtures(options) {
             contentType: putRes.headers['content-type'] || null,
             hadProtectJsonPrefix: putParsed.hadPrefix,
             isNotFoundSentinel: putParsed.isNotFoundSentinel,
-            rawBody: putRes.rawBody,
-            body: putParsed.parsed
+            rawBody: putSanitized.rawBody,
+            body: putSanitized.body
           }
         });
 
@@ -243,6 +277,7 @@ async function captureFixtures(options) {
           extraHeaders
         );
         const delParsed = tryParseJson(delRes.rawBody);
+        const delSanitized = sanitizeResponse(collection, delRes.rawBody, delParsed);
         fixtures.push({
           name: `${collection}: DELETE remove`,
           collection,
@@ -258,8 +293,8 @@ async function captureFixtures(options) {
             contentType: delRes.headers['content-type'] || null,
             hadProtectJsonPrefix: delParsed.hadPrefix,
             isNotFoundSentinel: delParsed.isNotFoundSentinel,
-            rawBody: delRes.rawBody,
-            body: delParsed.parsed
+            rawBody: delSanitized.rawBody,
+            body: delSanitized.body
           }
         });
       }
@@ -297,7 +332,11 @@ async function main() {
   });
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, JSON.stringify(bundle, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(outFile, JSON.stringify(bundle, null, 2) + '\n', {
+    encoding: 'utf8',
+    mode: 0o600
+  });
+  fs.chmodSync(outFile, 0o600);
   console.log(
     `Captured ${bundle.fixtures.length} fixture(s) from ${gatewayUrl} -> ${outFile}`
   );
@@ -315,5 +354,7 @@ module.exports = {
   httpRequest,
   stripProtectJson,
   tryParseJson,
-  PROTECT_JSON_PREFIX
+  redactPasswords,
+  PROTECT_JSON_PREFIX,
+  REDACTED_PASSWORD
 };
