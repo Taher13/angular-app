@@ -551,7 +551,7 @@ async function main() {
     });
     console.log(JSON.stringify(report, null, 2));
     if (!report.passed) {
-      process.exit(1);
+      process.exitCode = 1;
     }
   } finally {
     await gatewaySource.close();
