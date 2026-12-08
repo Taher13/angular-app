@@ -1,0 +1,293 @@
+{
+  "collection": "sprints",
+  "source": {
+    "gateway": "local MongoLab emulator (test/support/mongolab-emulator.js + test/fixtures/seed.json)",
+    "db": "ascrum",
+    "capturedAt": "2026-12-08T22:34:49.701Z"
+  },
+  "exchanges": [
+    {
+      "name": "list-all",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "query": {
+          "q": "{}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000c1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Sprint 1",
+            "start": "2013-09-02",
+            "end": "2013-09-13",
+            "capacity": 20,
+            "sprintBacklog": [
+              "5254000000000000000000b1",
+              "5254000000000000000000b2"
+            ]
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000c2"
+            },
+            "projectId": "5254000000000000000000a2",
+            "name": "Sprint A",
+            "start": "2013-09-16",
+            "end": "2013-09-27",
+            "capacity": 10,
+            "sprintBacklog": [
+              "5254000000000000000000b4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get-by-id-found",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "id": "5254000000000000000000c1",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "5254000000000000000000c1"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "Sprint 1",
+          "start": "2013-09-02",
+          "end": "2013-09-13",
+          "capacity": 20,
+          "sprintBacklog": [
+            "5254000000000000000000b1",
+            "5254000000000000000000b2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get-by-id-not-found",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "id": "000000000000000000000000",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    },
+    {
+      "name": "query-by-projectId",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "query": {
+          "q": "{\"projectId\":\"5254000000000000000000a1\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000c1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Sprint 1",
+            "start": "2013-09-02",
+            "end": "2013-09-13",
+            "capacity": 20,
+            "sprintBacklog": [
+              "5254000000000000000000b1",
+              "5254000000000000000000b2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "collection": "sprints",
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": [],
+          "_id": {
+            "$oid": "6b1886099be5da0ac642663f"
+          }
+        }
+      }
+    },
+    {
+      "name": "get-created",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": [],
+          "_id": {
+            "$oid": "6b1886099be5da0ac642663f"
+          }
+        }
+      }
+    },
+    {
+      "name": "update-without-id",
+      "request": {
+        "method": "PUT",
+        "collection": "sprints",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint (updated)",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886099be5da0ac642663f"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint (updated)",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": []
+        }
+      }
+    },
+    {
+      "name": "get-updated",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886099be5da0ac642663f"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint (updated)",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": []
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "collection": "sprints",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886099be5da0ac642663f"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net sprint (updated)",
+          "start": "2013-10-01",
+          "end": "2013-10-14",
+          "capacity": 1,
+          "sprintBacklog": []
+        }
+      }
+    },
+    {
+      "name": "get-deleted",
+      "request": {
+        "method": "GET",
+        "collection": "sprints",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    }
+  ]
+}

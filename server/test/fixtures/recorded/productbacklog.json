@@ -1,0 +1,348 @@
+{
+  "collection": "productbacklog",
+  "source": {
+    "gateway": "local MongoLab emulator (test/support/mongolab-emulator.js + test/fixtures/seed.json)",
+    "db": "ascrum",
+    "capturedAt": "2026-12-08T22:34:49.701Z"
+  },
+  "exchanges": [
+    {
+      "name": "list-all",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "query": {
+          "q": "{}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Login form",
+            "desc": "Users can log in",
+            "priority": 1,
+            "estimation": 3
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Project list",
+            "desc": "Show my projects",
+            "priority": 2,
+            "estimation": 5
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b3"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Burndown chart",
+            "desc": "Not in any sprint yet",
+            "priority": 3,
+            "estimation": 8
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b4"
+            },
+            "projectId": "5254000000000000000000a2",
+            "name": "Invoice export",
+            "desc": "CSV export",
+            "priority": 1,
+            "estimation": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "get-by-id-found",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "id": "5254000000000000000000b1",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "5254000000000000000000b1"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "Login form",
+          "desc": "Users can log in",
+          "priority": 1,
+          "estimation": 3
+        }
+      }
+    },
+    {
+      "name": "get-by-id-not-found",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "id": "000000000000000000000000",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    },
+    {
+      "name": "query-by-projectId",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "query": {
+          "q": "{\"projectId\":\"5254000000000000000000a1\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Login form",
+            "desc": "Users can log in",
+            "priority": 1,
+            "estimation": 3
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Project list",
+            "desc": "Show my projects",
+            "priority": 2,
+            "estimation": 5
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b3"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Burndown chart",
+            "desc": "Not in any sprint yet",
+            "priority": 3,
+            "estimation": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "query-by-ids-in",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "query": {
+          "q": "{\"_id\":{\"$in\":[{\"$oid\":\"5254000000000000000000b1\"},{\"$oid\":\"5254000000000000000000b2\"}]}}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Login form",
+            "desc": "Users can log in",
+            "priority": 1,
+            "estimation": 3
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000b2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "name": "Project list",
+            "desc": "Show my projects",
+            "priority": 2,
+            "estimation": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "collection": "productbacklog",
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1,
+          "_id": {
+            "$oid": "6b188609f2bad86cde213fee"
+          }
+        }
+      }
+    },
+    {
+      "name": "get-created",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1,
+          "_id": {
+            "$oid": "6b188609f2bad86cde213fee"
+          }
+        }
+      }
+    },
+    {
+      "name": "update-without-id",
+      "request": {
+        "method": "PUT",
+        "collection": "productbacklog",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item (updated)",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609f2bad86cde213fee"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item (updated)",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1
+        }
+      }
+    },
+    {
+      "name": "get-updated",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609f2bad86cde213fee"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item (updated)",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "collection": "productbacklog",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609f2bad86cde213fee"
+          },
+          "projectId": "5254000000000000000000a1",
+          "name": "WS1 safety-net backlog item (updated)",
+          "desc": "temporary fixture document",
+          "priority": 99,
+          "estimation": 1
+        }
+      }
+    },
+    {
+      "name": "get-deleted",
+      "request": {
+        "method": "GET",
+        "collection": "productbacklog",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    }
+  ]
+}

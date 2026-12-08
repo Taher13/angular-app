@@ -1,0 +1,283 @@
+{
+  "collection": "projects",
+  "source": {
+    "gateway": "local MongoLab emulator (test/support/mongolab-emulator.js + test/fixtures/seed.json)",
+    "db": "ascrum",
+    "capturedAt": "2026-12-08T22:34:49.701Z"
+  },
+  "exchanges": [
+    {
+      "name": "list-all",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "query": {
+          "q": "{}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000a1"
+            },
+            "name": "Angular App",
+            "desc": "Reference SCRUM app",
+            "productOwner": "525400000000000000000002",
+            "scrumMaster": "525400000000000000000003",
+            "teamMembers": [
+              "525400000000000000000003",
+              "525400000000000000000004"
+            ]
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000a2"
+            },
+            "name": "Billing Revamp",
+            "desc": "Second project",
+            "productOwner": "525400000000000000000004",
+            "scrumMaster": "525400000000000000000002",
+            "teamMembers": [
+              "525400000000000000000002"
+            ]
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000a3"
+            },
+            "name": "Empty Project",
+            "desc": "No backlog, sprints or tasks",
+            "productOwner": "525400000000000000000003",
+            "scrumMaster": "525400000000000000000004",
+            "teamMembers": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "get-by-id-found",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "id": "5254000000000000000000a1",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "5254000000000000000000a1"
+          },
+          "name": "Angular App",
+          "desc": "Reference SCRUM app",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get-by-id-not-found",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "id": "000000000000000000000000",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "collection": "projects",
+        "query": {},
+        "body": {
+          "name": "WS1 safety-net project",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "name": "WS1 safety-net project",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ],
+          "_id": {
+            "$oid": "6b188609304fa96769d44356"
+          }
+        }
+      }
+    },
+    {
+      "name": "get-created",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "name": "WS1 safety-net project",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ],
+          "_id": {
+            "$oid": "6b188609304fa96769d44356"
+          }
+        }
+      }
+    },
+    {
+      "name": "update-without-id",
+      "request": {
+        "method": "PUT",
+        "collection": "projects",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {},
+        "body": {
+          "name": "WS1 safety-net project (updated)",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609304fa96769d44356"
+          },
+          "name": "WS1 safety-net project (updated)",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get-updated",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609304fa96769d44356"
+          },
+          "name": "WS1 safety-net project (updated)",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "collection": "projects",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609304fa96769d44356"
+          },
+          "name": "WS1 safety-net project (updated)",
+          "desc": "temporary fixture document",
+          "productOwner": "525400000000000000000002",
+          "scrumMaster": "525400000000000000000003",
+          "teamMembers": [
+            "525400000000000000000003",
+            "525400000000000000000004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get-deleted",
+      "request": {
+        "method": "GET",
+        "collection": "projects",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    }
+  ]
+}

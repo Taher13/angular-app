@@ -1,0 +1,30 @@
+{
+  "ascrum": {
+    "users": [
+      { "_id": { "$oid": "525400000000000000000001" }, "email": "admin@abc.com", "password": "changeme", "admin": true, "firstName": "Admin", "lastName": "User" },
+      { "_id": { "$oid": "525400000000000000000002" }, "email": "jo@bloggs.com", "password": "jo-password", "admin": false, "firstName": "Jo", "lastName": "Bloggs" },
+      { "_id": { "$oid": "525400000000000000000003" }, "email": "pat@example.com", "password": "pat-password", "admin": false, "firstName": "Pat", "lastName": "Doe" },
+      { "_id": { "$oid": "525400000000000000000004" }, "email": "sam@example.com", "password": "sam-password", "admin": false, "firstName": "Sam", "lastName": "Lee" }
+    ],
+    "projects": [
+      { "_id": { "$oid": "5254000000000000000000a1" }, "name": "Angular App", "desc": "Reference SCRUM app", "productOwner": "525400000000000000000002", "scrumMaster": "525400000000000000000003", "teamMembers": ["525400000000000000000003", "525400000000000000000004"] },
+      { "_id": { "$oid": "5254000000000000000000a2" }, "name": "Billing Revamp", "desc": "Second project", "productOwner": "525400000000000000000004", "scrumMaster": "525400000000000000000002", "teamMembers": ["525400000000000000000002"] },
+      { "_id": { "$oid": "5254000000000000000000a3" }, "name": "Empty Project", "desc": "No backlog, sprints or tasks", "productOwner": "525400000000000000000003", "scrumMaster": "525400000000000000000004", "teamMembers": [] }
+    ],
+    "productbacklog": [
+      { "_id": { "$oid": "5254000000000000000000b1" }, "projectId": "5254000000000000000000a1", "name": "Login form", "desc": "Users can log in", "priority": 1, "estimation": 3 },
+      { "_id": { "$oid": "5254000000000000000000b2" }, "projectId": "5254000000000000000000a1", "name": "Project list", "desc": "Show my projects", "priority": 2, "estimation": 5 },
+      { "_id": { "$oid": "5254000000000000000000b3" }, "projectId": "5254000000000000000000a1", "name": "Burndown chart", "desc": "Not in any sprint yet", "priority": 3, "estimation": 8 },
+      { "_id": { "$oid": "5254000000000000000000b4" }, "projectId": "5254000000000000000000a2", "name": "Invoice export", "desc": "CSV export", "priority": 1, "estimation": 2 }
+    ],
+    "sprints": [
+      { "_id": { "$oid": "5254000000000000000000c1" }, "projectId": "5254000000000000000000a1", "name": "Sprint 1", "start": "2013-09-02", "end": "2013-09-13", "capacity": 20, "sprintBacklog": ["5254000000000000000000b1", "5254000000000000000000b2"] },
+      { "_id": { "$oid": "5254000000000000000000c2" }, "projectId": "5254000000000000000000a2", "name": "Sprint A", "start": "2013-09-16", "end": "2013-09-27", "capacity": 10, "sprintBacklog": ["5254000000000000000000b4"] }
+    ],
+    "tasks": [
+      { "_id": { "$oid": "5254000000000000000000d1" }, "projectId": "5254000000000000000000a1", "sprintId": "5254000000000000000000c1", "productBacklogItemId": "5254000000000000000000b1", "name": "Build form", "desc": "Markup and validation", "estimation": 3, "remaining": 1, "state": "IN_DEV", "assignedUserId": "525400000000000000000003" },
+      { "_id": { "$oid": "5254000000000000000000d2" }, "projectId": "5254000000000000000000a1", "sprintId": "5254000000000000000000c1", "productBacklogItemId": "5254000000000000000000b2", "name": "List view", "desc": "Table of projects", "estimation": 5, "remaining": 5, "state": "TODO", "assignedUserId": "525400000000000000000004" },
+      { "_id": { "$oid": "5254000000000000000000d3" }, "projectId": "5254000000000000000000a2", "sprintId": "5254000000000000000000c2", "productBacklogItemId": "5254000000000000000000b4", "name": "CSV writer", "desc": "Export invoices", "estimation": 2, "remaining": 0, "state": "DONE", "assignedUserId": "525400000000000000000002" }
+    ]
+  }
+}

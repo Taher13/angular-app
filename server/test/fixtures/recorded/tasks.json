@@ -1,0 +1,420 @@
+{
+  "collection": "tasks",
+  "source": {
+    "gateway": "local MongoLab emulator (test/support/mongolab-emulator.js + test/fixtures/seed.json)",
+    "db": "ascrum",
+    "capturedAt": "2026-12-08T22:34:49.701Z"
+  },
+  "exchanges": [
+    {
+      "name": "list-all",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "query": {
+          "q": "{}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b1",
+            "name": "Build form",
+            "desc": "Markup and validation",
+            "estimation": 3,
+            "remaining": 1,
+            "state": "IN_DEV",
+            "assignedUserId": "525400000000000000000003"
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b2",
+            "name": "List view",
+            "desc": "Table of projects",
+            "estimation": 5,
+            "remaining": 5,
+            "state": "TODO",
+            "assignedUserId": "525400000000000000000004"
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d3"
+            },
+            "projectId": "5254000000000000000000a2",
+            "sprintId": "5254000000000000000000c2",
+            "productBacklogItemId": "5254000000000000000000b4",
+            "name": "CSV writer",
+            "desc": "Export invoices",
+            "estimation": 2,
+            "remaining": 0,
+            "state": "DONE",
+            "assignedUserId": "525400000000000000000002"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get-by-id-found",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "id": "5254000000000000000000d1",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "5254000000000000000000d1"
+          },
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "Build form",
+          "desc": "Markup and validation",
+          "estimation": 3,
+          "remaining": 1,
+          "state": "IN_DEV",
+          "assignedUserId": "525400000000000000000003"
+        }
+      }
+    },
+    {
+      "name": "get-by-id-not-found",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "id": "000000000000000000000000",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    },
+    {
+      "name": "query-by-projectId",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "query": {
+          "q": "{\"projectId\":\"5254000000000000000000a1\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b1",
+            "name": "Build form",
+            "desc": "Markup and validation",
+            "estimation": 3,
+            "remaining": 1,
+            "state": "IN_DEV",
+            "assignedUserId": "525400000000000000000003"
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b2",
+            "name": "List view",
+            "desc": "Table of projects",
+            "estimation": 5,
+            "remaining": 5,
+            "state": "TODO",
+            "assignedUserId": "525400000000000000000004"
+          }
+        ]
+      }
+    },
+    {
+      "name": "query-by-sprintId",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "query": {
+          "q": "{\"sprintId\":\"5254000000000000000000c1\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d1"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b1",
+            "name": "Build form",
+            "desc": "Markup and validation",
+            "estimation": 3,
+            "remaining": 1,
+            "state": "IN_DEV",
+            "assignedUserId": "525400000000000000000003"
+          },
+          {
+            "_id": {
+              "$oid": "5254000000000000000000d2"
+            },
+            "projectId": "5254000000000000000000a1",
+            "sprintId": "5254000000000000000000c1",
+            "productBacklogItemId": "5254000000000000000000b2",
+            "name": "List view",
+            "desc": "Table of projects",
+            "estimation": 5,
+            "remaining": 5,
+            "state": "TODO",
+            "assignedUserId": "525400000000000000000004"
+          }
+        ]
+      }
+    },
+    {
+      "name": "query-by-productBacklogItem",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "query": {
+          "q": "{\"productBacklogItem\":\"5254000000000000000000b1\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": []
+      }
+    },
+    {
+      "name": "query-by-userId",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "query": {
+          "q": "{\"userId\":\"525400000000000000000003\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": []
+      }
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "collection": "tasks",
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003",
+          "_id": {
+            "$oid": "6b1886094afde9604abc86f7"
+          }
+        }
+      }
+    },
+    {
+      "name": "get-created",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003",
+          "_id": {
+            "$oid": "6b1886094afde9604abc86f7"
+          }
+        }
+      }
+    },
+    {
+      "name": "update-without-id",
+      "request": {
+        "method": "PUT",
+        "collection": "tasks",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {},
+        "body": {
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task (updated)",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886094afde9604abc86f7"
+          },
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task (updated)",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003"
+        }
+      }
+    },
+    {
+      "name": "get-updated",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886094afde9604abc86f7"
+          },
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task (updated)",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003"
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "collection": "tasks",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b1886094afde9604abc86f7"
+          },
+          "projectId": "5254000000000000000000a1",
+          "sprintId": "5254000000000000000000c1",
+          "productBacklogItemId": "5254000000000000000000b1",
+          "name": "WS1 safety-net task (updated)",
+          "desc": "temporary fixture document",
+          "estimation": 1,
+          "remaining": 1,
+          "state": "TODO",
+          "assignedUserId": "525400000000000000000003"
+        }
+      }
+    },
+    {
+      "name": "get-deleted",
+      "request": {
+        "method": "GET",
+        "collection": "tasks",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    }
+  ]
+}
