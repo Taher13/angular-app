@@ -1,0 +1,344 @@
+{
+  "collection": "users",
+  "source": {
+    "gateway": "local MongoLab emulator (test/support/mongolab-emulator.js + test/fixtures/seed.json)",
+    "db": "ascrum",
+    "capturedAt": "2026-12-08T22:34:49.701Z"
+  },
+  "exchanges": [
+    {
+      "name": "list-all",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "query": {
+          "q": "{}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "525400000000000000000001"
+            },
+            "email": "admin@abc.com",
+            "password": "<redacted>",
+            "admin": true,
+            "firstName": "Admin",
+            "lastName": "User"
+          },
+          {
+            "_id": {
+              "$oid": "525400000000000000000002"
+            },
+            "email": "jo@bloggs.com",
+            "password": "<redacted>",
+            "admin": false,
+            "firstName": "Jo",
+            "lastName": "Bloggs"
+          },
+          {
+            "_id": {
+              "$oid": "525400000000000000000003"
+            },
+            "email": "pat@example.com",
+            "password": "<redacted>",
+            "admin": false,
+            "firstName": "Pat",
+            "lastName": "Doe"
+          },
+          {
+            "_id": {
+              "$oid": "525400000000000000000004"
+            },
+            "email": "sam@example.com",
+            "password": "<redacted>",
+            "admin": false,
+            "firstName": "Sam",
+            "lastName": "Lee"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get-by-id-found",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "id": "525400000000000000000001",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "525400000000000000000001"
+          },
+          "email": "admin@abc.com",
+          "password": "<redacted>",
+          "admin": true,
+          "firstName": "Admin",
+          "lastName": "User"
+        }
+      }
+    },
+    {
+      "name": "get-by-id-not-found",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "id": "000000000000000000000000",
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    },
+    {
+      "name": "query-by-email",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "query": {
+          "q": "{\"email\":\"admin@abc.com\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "525400000000000000000001"
+            },
+            "email": "admin@abc.com",
+            "password": "<redacted>",
+            "admin": true,
+            "firstName": "Admin",
+            "lastName": "User"
+          }
+        ]
+      }
+    },
+    {
+      "name": "query-by-email-no-match",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "query": {
+          "q": "{\"email\":\"ws1-no-such-user@example.invalid\"}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": []
+      }
+    },
+    {
+      "name": "query-by-ids-in",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "query": {
+          "q": "{\"_id\":{\"$in\":[{\"$oid\":\"525400000000000000000001\"},{\"$oid\":\"525400000000000000000002\"}]}}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": [
+          {
+            "_id": {
+              "$oid": "525400000000000000000001"
+            },
+            "email": "admin@abc.com",
+            "password": "<redacted>",
+            "admin": true,
+            "firstName": "Admin",
+            "lastName": "User"
+          },
+          {
+            "_id": {
+              "$oid": "525400000000000000000002"
+            },
+            "email": "jo@bloggs.com",
+            "password": "<redacted>",
+            "admin": false,
+            "firstName": "Jo",
+            "lastName": "Bloggs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "collection": "users",
+        "query": {},
+        "body": {
+          "email": "ws1-safety-net@example.invalid",
+          "password": "ws1-safety-net",
+          "firstName": "Safety",
+          "lastName": "Net",
+          "admin": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "email": "ws1-safety-net@example.invalid",
+          "password": "<redacted>",
+          "firstName": "Safety",
+          "lastName": "Net",
+          "admin": false,
+          "_id": {
+            "$oid": "6b188609e6135f3625d4bae1"
+          }
+        }
+      }
+    },
+    {
+      "name": "get-created",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "email": "ws1-safety-net@example.invalid",
+          "password": "<redacted>",
+          "firstName": "Safety",
+          "lastName": "Net",
+          "admin": false,
+          "_id": {
+            "$oid": "6b188609e6135f3625d4bae1"
+          }
+        }
+      }
+    },
+    {
+      "name": "update-without-id",
+      "request": {
+        "method": "PUT",
+        "collection": "users",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {},
+        "body": {
+          "email": "ws1-safety-net@example.invalid",
+          "password": "ws1-safety-net",
+          "firstName": "Safety",
+          "lastName": "Net (updated)",
+          "admin": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609e6135f3625d4bae1"
+          },
+          "email": "ws1-safety-net@example.invalid",
+          "password": "<redacted>",
+          "firstName": "Safety",
+          "lastName": "Net (updated)",
+          "admin": false
+        }
+      }
+    },
+    {
+      "name": "get-updated",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609e6135f3625d4bae1"
+          },
+          "email": "ws1-safety-net@example.invalid",
+          "password": "<redacted>",
+          "firstName": "Safety",
+          "lastName": "Net (updated)",
+          "admin": false
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "collection": "users",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": false,
+        "body": {
+          "_id": {
+            "$oid": "6b188609e6135f3625d4bae1"
+          },
+          "email": "ws1-safety-net@example.invalid",
+          "password": "<redacted>",
+          "firstName": "Safety",
+          "lastName": "Net (updated)",
+          "admin": false
+        }
+      }
+    },
+    {
+      "name": "get-deleted",
+      "request": {
+        "method": "GET",
+        "collection": "users",
+        "id": {
+          "$ref": "created"
+        },
+        "query": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "nullQuirk": true,
+        "bodyText": " null "
+      }
+    }
+  ]
+}
