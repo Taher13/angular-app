@@ -252,15 +252,19 @@ test('captureFixtures records all 5 collections and write cycles, and replayFixt
   }
 });
 
-test('replayFixtures rejects candidate that returns bare string _id instead of { $oid }', async () => {
+test('replayFixtures rejects candidate that returns bare string _id and still cleans up created records', async () => {
   const gateway = await startMockGateway(createSeedStore());
-  const badCandidate = await startMockGateway(createSeedStore(), { bareStringId: true });
+  const badStore = createSeedStore();
+  const initialCounts = Object.fromEntries(
+    Object.entries(badStore).map(([k, v]) => [k, v.length])
+  );
+  const badCandidate = await startMockGateway(badStore, { bareStringId: true });
 
   try {
     const bundle = await captureFixtures({
       gatewayUrl: gateway.baseUrl,
       dbName: 'ascrum',
-      includeWrites: false
+      includeWrites: true
     });
     const summary = await replayFixtures(bundle, {
       candidateUrl: badCandidate.baseUrl,
@@ -271,6 +275,14 @@ test('replayFixtures rejects candidate that returns bare string _id instead of {
       summary.failed.some((f) => f.error.includes('expected { $oid } object')),
       `Expected $oid shape error, got: ${JSON.stringify(summary.failed)}`
     );
+    // Verify write-cycle DELETE cleaned up every synthetic record despite bare string _id
+    for (const [col, count] of Object.entries(initialCounts)) {
+      assert.strictEqual(
+        badStore[col].length,
+        count,
+        `Synthetic record leaked in ${col} on candidate`
+      );
+    }
   } finally {
     await gateway.close();
     await badCandidate.close();

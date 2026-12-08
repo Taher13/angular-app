@@ -214,8 +214,14 @@ async function replayFixtures(bundle, options) {
 
     if (fixture.kind === 'write-create') {
       const parsed = tryParseJson(actualRes.rawBody).parsed;
-      if (parsed && parsed._id && parsed._id.$oid) {
-        createdIdsByCollection[fixture.collection] = parsed._id.$oid;
+      const createdId =
+        parsed && parsed._id
+          ? typeof parsed._id === 'object'
+            ? parsed._id.$oid
+            : String(parsed._id)
+          : null;
+      if (createdId) {
+        createdIdsByCollection[fixture.collection] = createdId;
       }
     }
 
